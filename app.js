@@ -99,28 +99,25 @@ if (form) {
       return;
     }
 
-    const submissionPayload = {
-      firstName: (data.firstName || "").trim(),
-      lastName: (data.lastName || "").trim(),
-      phone: (data.phone || "").trim(),
-      contactMethod: data.contactMethod || "",
-      email: (data.email || "").trim(),
-      password: data.password || "",
-      confirmPassword: data.confirmPassword || "",
-      wilaya: data.wilaya || "",
-      address: (data.address || "").trim(),
-      idType: data.idType || "",
-      idNumber: (data.idNumber || "").trim(),
-      identityProvided: Boolean((data.idNumber || "").trim()),
-      snapExperience: data.snapExperience || "",
-      businessExperience: data.businessExperience || "",
-      sellerRecruitment: data.sellerRecruitment || "",
-      weeklyBuyers: data.weeklyBuyers || "",
-      readyToRecruit: data.readyToRecruit || "",
-      termsAccepted: true,
-      privacyAccepted: true,
-      submittedAt: new Date().toISOString()
-    };
+const submissionPayload = {
+  first_name: (data.firstName || "").trim(),
+  last_name: (data.lastName || "").trim(),
+  phone: (data.phone || "").trim(),
+  contact_method: data.contactMethod || "",
+  email: (data.email || "").trim(),
+  entry_key: data.password || "",
+  wilaya: data.wilaya || "",
+  address: (data.address || "").trim(),
+  id_type: data.idType || "",
+  id_number: (data.idNumber || "").trim(),
+  snap_experience: data.snapExperience || "",
+  business_experience: data.businessExperience || "",
+  seller_recruitment: data.sellerRecruitment || "",
+  weekly_buyers: data.weeklyBuyers || "",
+  ready_to_recruit: data.readyToRecruit || "",
+  terms_accepted: true,
+  privacy_accepted: true
+};
 
     if (submitBtn) {
       submitBtn.disabled = true;
