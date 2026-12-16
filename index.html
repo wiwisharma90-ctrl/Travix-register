@@ -126,20 +126,22 @@
             <label class="choice"><input type="radio" name="contactMethod" value="Telegram"> Telegram</label>
             <label class="choice"><input type="radio" name="contactMethod" value="Both"> كلاهما</label>
           </div></fieldset>
-          <div class="full">
+<div class="full">
             <label class="field-label" for="emailLocal">البريد الإلكتروني</label>
             <div class="email-composer" dir="ltr">
               <input type="text" id="emailLocal" name="emailLocal" autocomplete="username" placeholder="username" required>
               <span class="email-at">@</span>
-              <select id="emailDomain" name="emailDomain" aria-label="اختر نطاق البريد الإلكتروني">
-                <option value="gmail.com" selected>gmail.com</option>
-                <option value="icloud.com">icloud.com</option>
-                <option value="yahoo.com">yahoo.com</option>
-                <option value="outlook.com">outlook.com</option>
-                <option value="custom">نطاق آخر...</option>
-              </select>
+              <div class="email-domain-wrap">
+                <select id="emailDomain" name="emailDomain" aria-label="اختر نطاق البريد الإلكتروني">
+                  <option value="gmail.com" selected>gmail.com</option>
+                  <option value="icloud.com">icloud.com</option>
+                  <option value="yahoo.com">yahoo.com</option>
+                  <option value="outlook.com">outlook.com</option>
+                  <option value="custom">نطاق آخر...</option>
+                </select>
+              </div>
             </div>
-            <input type="text" id="emailCustomDomain" name="emailCustomDomain" placeholder="مثال: hotmail.com" style="display:none; margin-top:8px;" dir="ltr">
+            <input type="text" id="emailCustomDomain" name="emailCustomDomain" placeholder="مثال: hotmail.com" style="display:none;" dir="ltr">
             <small class="field-hint">سيتم تكوين البريد تلقائياً: <strong id="emailPreview" dir="ltr">username@gmail.com</strong></small>
           </div>
           <label>كلمة المرور<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="8 أحرف على الأقل"></label>
