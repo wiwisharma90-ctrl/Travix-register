@@ -169,3 +169,35 @@ function showMessage(text, type) {
   message.textContent = text;
   message.className = `form-message ${type}`;
 }
+
+const emailLocalInput = document.getElementById("emailLocal");
+const emailDomainSelect = document.getElementById("emailDomain");
+const emailCustomDomainInput = document.getElementById("emailCustomDomain");
+const emailPreviewEl = document.getElementById("emailPreview");
+
+function buildEmailAddress() {
+  const localPart = (emailLocalInput?.value || "").trim().replace(/\s+/g, "").toLowerCase();
+  let domainPart = (emailDomainSelect?.value || "gmail.com").trim().toLowerCase();
+
+  if (emailCustomDomainInput) {
+    if (domainPart === "custom") {
+      emailCustomDomainInput.style.display = "block";
+      domainPart = (emailCustomDomainInput.value || "").trim().replace(/^@+/, "").toLowerCase();
+    } else {
+      emailCustomDomainInput.style.display = "none";
+    }
+  }
+
+  const fullEmail = localPart && domainPart ? `${localPart}@${domainPart}` : "";
+  if (emailPreviewEl) {
+    emailPreviewEl.textContent = fullEmail || "username@gmail.com";
+  }
+  return fullEmail;
+}
+
+[emailLocalInput, emailDomainSelect, emailCustomDomainInput].forEach(el => {
+  if (el) {
+    el.addEventListener("input", buildEmailAddress);
+    el.addEventListener("change", buildEmailAddress);
+  }
+});
