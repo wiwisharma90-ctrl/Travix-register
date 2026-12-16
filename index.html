@@ -109,15 +109,39 @@
       <form id="registrationForm" novalidate>
         <div class="form-section-title">المعلومات الشخصية</div>
         <div class="form-grid">
-          <label>الاسم<input name="firstName" autocomplete="given-name" required maxlength="60" placeholder="الاسم"></label>
-          <label>اللقب<input name="lastName" autocomplete="family-name" required maxlength="60" placeholder="اللقب"></label>
-          <label class="full">رقم الهاتف<input name="phone" type="tel" required placeholder="+213..." dir="ltr"><small>يجب أن يكون الرقم فعالاً على WhatsApp أو Telegram.</small></label>
+          <label>الاسم
+            <small class="field-hint">يجب كتابة الاسم بخط صغير (lowercase) ومطابقاً لما في بطاقة الهوية.</small>
+            <input name="firstName" autocomplete="given-name" required maxlength="60" placeholder="مثال: yacine" dir="ltr">
+          </label>
+          <label>اللقب
+            <small class="field-hint">يجب كتابة اللقب بخط صغير (lowercase) ومطابقاً لما في بطاقة الهوية.</small>
+            <input name="lastName" autocomplete="family-name" required maxlength="60" placeholder="مثال: benali" dir="ltr">
+          </label>
+          <label class="full">رقم الهاتف
+            <input name="phone" type="tel" required placeholder="+213..." dir="ltr">
+            <small>يجب أن يكون الرقم فعالاً على WhatsApp أو Telegram.</small>
+          </label>
           <fieldset class="full"><legend>وسيلة التواصل المفضلة</legend><div class="choice-row">
             <label class="choice"><input type="radio" name="contactMethod" value="WhatsApp" required> WhatsApp</label>
             <label class="choice"><input type="radio" name="contactMethod" value="Telegram"> Telegram</label>
             <label class="choice"><input type="radio" name="contactMethod" value="Both"> كلاهما</label>
           </div></fieldset>
-          <label class="full">البريد الإلكتروني<input name="email" type="email" autocomplete="email" required placeholder="name@example.com" dir="ltr"></label>
+          <div class="full">
+            <label class="field-label" for="emailLocal">البريد الإلكتروني</label>
+            <div class="email-composer" dir="ltr">
+              <input type="text" id="emailLocal" name="emailLocal" autocomplete="username" placeholder="username" required>
+              <span class="email-at">@</span>
+              <select id="emailDomain" name="emailDomain" aria-label="اختر نطاق البريد الإلكتروني">
+                <option value="gmail.com" selected>gmail.com</option>
+                <option value="icloud.com">icloud.com</option>
+                <option value="yahoo.com">yahoo.com</option>
+                <option value="outlook.com">outlook.com</option>
+                <option value="custom">نطاق آخر...</option>
+              </select>
+            </div>
+            <input type="text" id="emailCustomDomain" name="emailCustomDomain" placeholder="مثال: hotmail.com" style="display:none; margin-top:8px;" dir="ltr">
+            <small class="field-hint">سيتم تكوين البريد تلقائياً: <strong id="emailPreview" dir="ltr">username@gmail.com</strong></small>
+          </div>
           <label>كلمة المرور<input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="8 أحرف على الأقل"></label>
           <label>تأكيد كلمة المرور<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="أعد كتابة كلمة المرور"></label>
         </div>
@@ -127,10 +151,13 @@
           <label>الولاية<select name="wilaya" required><option value="">اختر الولاية</option></select></label>
           <label>العنوان الكامل<input name="address" required maxlength="180" placeholder="البلدية، الحي، الشارع"></label>
           <label>نوع وثيقة الهوية<select name="idType" required><option value="">اختر الوثيقة</option><option value="بطاقة التعريف الوطنية">بطاقة التعريف الوطنية</option><option value="جواز السفر">جواز السفر</option></select></label>
-          <label>رقم وثيقة الهوية<input name="idNumber" required maxlength="40" placeholder="رقم الوثيقة"></label>
+          <label>رقم وثيقة الهوية
+            <small class="field-hint">يجب إدخال رقم صحيح ومطابق للوثيقة لأننا سنتحقق منه لاحقاً.</small>
+            <input name="idNumber" required maxlength="40" placeholder="رقم الوثيقة بدقة" dir="ltr">
+          </label>
         </div>
 
-<div class="form-section-title">أسئلة الخبرة والاستعداد</div>
+        <div class="form-section-title">أسئلة الخبرة والاستعداد</div>
         <div class="form-grid">
           <fieldset class="full">
             <legend>هل تعرف كيفية تفعيل اشتراك Snapchat+؟</legend>
