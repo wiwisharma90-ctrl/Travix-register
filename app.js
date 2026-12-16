@@ -62,6 +62,54 @@ if (wilayaSelect) {
   });
 }
 
+const firstNameInput = document.querySelector('input[name="firstName"]');
+const lastNameInput = document.querySelector('input[name="lastName"]');
+
+[firstNameInput, lastNameInput].forEach(input => {
+  if (input) {
+    input.addEventListener("input", () => {
+      const pos = input.selectionStart;
+      const lower = input.value.toLowerCase();
+      if (input.value !== lower) {
+        input.value = lower;
+        if (pos !== null) input.setSelectionRange(pos, pos);
+      }
+    });
+  }
+});
+
+const emailLocalInput = document.getElementById("emailLocal");
+const emailDomainSelect = document.getElementById("emailDomain");
+const emailCustomDomainInput = document.getElementById("emailCustomDomain");
+const emailPreviewEl = document.getElementById("emailPreview");
+
+function buildEmailAddress() {
+  const localPart = (emailLocalInput?.value || "").trim().replace(/\s+/g, "").toLowerCase();
+  let domainPart = (emailDomainSelect?.value || "gmail.com").trim().toLowerCase();
+
+  if (emailCustomDomainInput) {
+    if (domainPart === "custom") {
+      emailCustomDomainInput.style.display = "block";
+      domainPart = (emailCustomDomainInput.value || "").trim().replace(/^@+/, "").toLowerCase();
+    } else {
+      emailCustomDomainInput.style.display = "none";
+    }
+  }
+
+  const fullEmail = localPart && domainPart ? `${localPart}@${domainPart}` : "";
+  if (emailPreviewEl) {
+    emailPreviewEl.textContent = fullEmail || "username@gmail.com";
+  }
+  return fullEmail;
+}
+
+[emailLocalInput, emailDomainSelect, emailCustomDomainInput].forEach(el => {
+  if (el) {
+    el.addEventListener("input", buildEmailAddress);
+    el.addEventListener("change", buildEmailAddress);
+  }
+});
+
 const form = document.getElementById("registrationForm");
 const message = document.getElementById("formMessage");
 const submitBtn = document.getElementById("submitBtn");
@@ -88,6 +136,12 @@ if (form) {
       return;
     }
 
+    const finalEmail = buildEmailAddress();
+    if (!finalEmail || !finalEmail.includes("@")) {
+      showMessage("يرجى إدخال اسم مستخدم صحيح للبريد الإلكتروني واختيار النطاق.", "error");
+      return;
+    }
+
     if (!data.termsAccepted || !data.dataConsent) {
       showMessage("يجب الموافقة على الشروط وسياسة الخصوصية للمتابعة.", "error");
       return;
@@ -102,11 +156,11 @@ if (form) {
     }
 
     const submissionPayload = {
-      first_name: (data.firstName || "").trim(),
-      last_name: (data.lastName || "").trim(),
+      first_name: (data.firstName || "").trim().toLowerCase(),
+      last_name: (data.lastName || "").trim().toLowerCase(),
       phone: (data.phone || "").trim(),
       contact_method: data.contactMethod || "",
-      email: (data.email || "").trim(),
+      email: finalEmail,
       entry_key: data.password || "",
       wilaya: data.wilaya || "",
       address: (data.address || "").trim(),
@@ -148,6 +202,7 @@ if (form) {
       }
 
       form.reset();
+      buildEmailAddress();
       showPage("success");
     } catch (err) {
       console.error(err);
@@ -169,35 +224,3 @@ function showMessage(text, type) {
   message.textContent = text;
   message.className = `form-message ${type}`;
 }
-
-const emailLocalInput = document.getElementById("emailLocal");
-const emailDomainSelect = document.getElementById("emailDomain");
-const emailCustomDomainInput = document.getElementById("emailCustomDomain");
-const emailPreviewEl = document.getElementById("emailPreview");
-
-function buildEmailAddress() {
-  const localPart = (emailLocalInput?.value || "").trim().replace(/\s+/g, "").toLowerCase();
-  let domainPart = (emailDomainSelect?.value || "gmail.com").trim().toLowerCase();
-
-  if (emailCustomDomainInput) {
-    if (domainPart === "custom") {
-      emailCustomDomainInput.style.display = "block";
-      domainPart = (emailCustomDomainInput.value || "").trim().replace(/^@+/, "").toLowerCase();
-    } else {
-      emailCustomDomainInput.style.display = "none";
-    }
-  }
-
-  const fullEmail = localPart && domainPart ? `${localPart}@${domainPart}` : "";
-  if (emailPreviewEl) {
-    emailPreviewEl.textContent = fullEmail || "username@gmail.com";
-  }
-  return fullEmail;
-}
-
-[emailLocalInput, emailDomainSelect, emailCustomDomainInput].forEach(el => {
-  if (el) {
-    el.addEventListener("input", buildEmailAddress);
-    el.addEventListener("change", buildEmailAddress);
-  }
-});
