@@ -93,31 +93,33 @@ if (form) {
       return;
     }
 
-    const endpoint = window.TRAVIX_CONFIG?.FORMSPREE_URL;
-    if (!endpoint || endpoint.includes("YOUR_FORM_ID") || endpoint.includes("PASTE_YOUR")) {
-      showMessage("رابط Formspree غير مضبوط في config.js.", "error");
+    const supabaseUrl = window.TRAVIX_CONFIG?.SUPABASE_URL;
+    const supabaseKey = window.TRAVIX_CONFIG?.SUPABASE_ANON_KEY;
+
+    if (!supabaseUrl || !supabaseKey || supabaseUrl.includes("YOUR_PROJECT_REF") || supabaseKey.includes("YOUR_SUPABASE_ANON_KEY")) {
+      showMessage("رابط أو مفتاح Supabase غير مضبوط في config.js.", "error");
       return;
     }
 
-const submissionPayload = {
-  first_name: (data.firstName || "").trim(),
-  last_name: (data.lastName || "").trim(),
-  phone: (data.phone || "").trim(),
-  contact_method: data.contactMethod || "",
-  email: (data.email || "").trim(),
-  entry_key: data.password || "",
-  wilaya: data.wilaya || "",
-  address: (data.address || "").trim(),
-  id_type: data.idType || "",
-  id_number: (data.idNumber || "").trim(),
-  snap_experience: data.snapExperience || "",
-  business_experience: data.businessExperience || "",
-  seller_recruitment: data.sellerRecruitment || "",
-  weekly_buyers: data.weeklyBuyers || "",
-  ready_to_recruit: data.readyToRecruit || "",
-  terms_accepted: true,
-  privacy_accepted: true
-};
+    const submissionPayload = {
+      first_name: (data.firstName || "").trim(),
+      last_name: (data.lastName || "").trim(),
+      phone: (data.phone || "").trim(),
+      contact_method: data.contactMethod || "",
+      email: (data.email || "").trim(),
+      entry_key: data.password || "",
+      wilaya: data.wilaya || "",
+      address: (data.address || "").trim(),
+      id_type: data.idType || "",
+      id_number: (data.idNumber || "").trim(),
+      snap_experience: data.snapExperience || "",
+      business_experience: data.businessExperience || "",
+      seller_recruitment: data.sellerRecruitment || "",
+      weekly_buyers: data.weeklyBuyers || "",
+      ready_to_recruit: data.readyToRecruit || "",
+      terms_accepted: true,
+      privacy_accepted: true
+    };
 
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -125,11 +127,13 @@ const submissionPayload = {
     }
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(`${supabaseUrl}/rest/v1/registration_requests`, {
         method: "POST",
         headers: {
-          "Accept": "application/json",
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
+          "apikey": supabaseKey,
+          "Authorization": `Bearer ${supabaseKey}`,
+          "Prefer": "return=minimal"
         },
         body: JSON.stringify(submissionPayload)
       });
@@ -137,10 +141,10 @@ const submissionPayload = {
       if (!response.ok) {
         let details = "";
         try {
-          const errJson = await response.json();
-          if (errJson?.error) details = ` - ${errJson.error}`;
+          const errText = await response.text();
+          if (errText) details = ` - ${errText}`;
         } catch (_) {}
-        throw new Error(`Formspree رفض الطلب (HTTP ${response.status})${details}.`);
+        throw new Error(`Supabase رفض الإدخال (HTTP ${response.status})${details}.`);
       }
 
       form.reset();
@@ -148,7 +152,7 @@ const submissionPayload = {
     } catch (err) {
       console.error(err);
       showMessage(
-        `تعذر إرسال الطلب إلى Formspree. تحقق من الاتصال وإعداد النموذج ثم حاول مجدداً. ${err instanceof Error ? err.message : ""}`,
+        `تعذر حفظ الطلب في Supabase. تحقق من الإعدادات والاتصال ثم حاول مجدداً. ${err instanceof Error ? err.message : ""}`,
         "error"
       );
     } finally {
