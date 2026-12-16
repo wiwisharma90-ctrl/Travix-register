@@ -248,3 +248,114 @@
   line-height: 1.55;
   color: #dbe3f3;
 }
+/* ===== حقل الإيميل العصري المتطابق مع هوية TRAVIX ===== */
+.email-composer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 4px 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.email-composer:focus-within {
+  border-color: var(--accent-color, #a3e583);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(163, 229, 131, 0.12);
+}
+
+.email-composer input {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #f4f7fc;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.email-composer input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.email-at {
+  color: var(--accent-color, #a3e583);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0 6px;
+  user-select: none;
+}
+
+.email-domain-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.email-composer select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px;
+  padding: 8px 30px 8px 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.email-composer select:hover,
+.email-composer select:focus {
+  background: rgba(163, 229, 131, 0.14) !important;
+  border-color: rgba(163, 229, 131, 0.45) !important;
+}
+
+.email-composer select option {
+  background-color: #0e1628;
+  color: #f4f7fc;
+}
+
+.email-domain-wrap::after {
+  content: "▾";
+  position: absolute;
+  right: 10px;
+  font-size: 0.85rem;
+  color: var(--accent-color, #a3e583);
+  pointer-events: none;
+}
+
+#emailCustomDomain {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #f4f7fc;
+  margin-top: 8px;
+  outline: none;
+}
+
+#emailCustomDomain:focus {
+  border-color: var(--accent-color, #a3e583);
+  box-shadow: 0 0 0 3px rgba(163, 229, 131, 0.12);
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: #9fb0cc;
+  margin: 5px 0 7px;
+  line-height: 1.45;
+}
+
+#emailPreview {
+  color: var(--accent-color, #a3e583);
+  font-weight: 600;
+}
